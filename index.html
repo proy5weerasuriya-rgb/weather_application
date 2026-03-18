@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroWeather - Global Weather Forecasts</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-container" id="bg-container">
+        <!-- Dynamic gradients will be applied here using JS -->
+    </div>
+    
+    <main class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun-rain" id="brand-icon"></i>
+                <h1>AeroWeather</h1>
+            </div>
+            <p>Real-time global weather data</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="city-input" placeholder="Search for a city or country..." autocomplete="off">
+            </div>
+            <ul class="autocomplete-list glass-panel hidden" id="autocomplete-list">
+                <!-- Autocomplete suggestions injected via JS -->
+            </ul>
+        </section>
+
+        <section class="weather-card glass-panel hidden" id="weather-card">
+            <div class="weather-header">
+                <div>
+                    <h2 class="location-name" id="location-name">City, Country</h2>
+                    <p class="date-time" id="date-time">Monday, 10:00 AM</p>
+                </div>
+                <div class="weather-icon-large" id="weather-icon">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+            </div>
+            
+            <div class="weather-main">
+                <div class="temperature">
+                    <span class="temp-value" id="temperature">--</span><span class="temp-unit">°C</span>
+                </div>
+                <div class="condition-desc" id="condition">Loading...</div>
+            </div>
+            
+            <div class="weather-details">
+                <div class="detail">
+                    <i class="fa-solid fa-wind" style="color: #94a3b8;"></i>
+                    <div>
+                        <p class="detail-label">Wind Speed</p>
+                        <p class="detail-value" id="wind-speed">-- km/h</p>
+                    </div>
+                </div>
+                <div class="detail">
+                    <i class="fa-solid fa-droplet" style="color: #60a5fa;"></i>
+                    <div>
+                        <p class="detail-label">Humidity</p>
+                        <p class="detail-value" id="humidity">--%</p>
+                    </div>
+                </div>
+                <div class="detail">
+                    <i class="fa-solid fa-temperature-half" style="color: #f87171;"></i>
+                    <div>
+                        <p class="detail-label">Feels Like</p>
+                        <p class="detail-value" id="feels-like">--°C</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading-spinner hidden" id="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="error-message glass-panel hidden" id="error-message">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <p id="error-text">Unable to fetch weather data.</p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
